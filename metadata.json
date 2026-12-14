@@ -1,0 +1,6 @@
+{
+  "name": "Khu Bệnh Án Bỏ Hoang — The Slithering Ward",
+  "description": "Game sinh tồn kinh dị thế giới mở góc nhìn thứ nhất bởi WebGLBros. Khám phá khu bệnh viện bỏ hoang, kích hoạt máy phát điện và trốn thoát khỏi ba thực thể kinh hoàng.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

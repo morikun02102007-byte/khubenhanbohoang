@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Be Vietnam Pro', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #000000;
+    color: #e4e4e7;
+    font-family: var(--font-display);
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: none;
+  }
+}
+
+/* 35mm Film Grain Overlay (GPU-friendly opacity/transform only) */
+@keyframes film-grain-shift {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 1.5%); }
+  50% { transform: translate(1.5%, -2%); }
+  75% { transform: translate(-1%, -1.5%); }
+}
+
+.horror-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0),
+    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 24px 24px, 16px 16px;
+  background-position: 0 0, 8px 8px;
+  animation: film-grain-shift 0.28s steps(2) infinite;
+}
+
+/* Fluorescent Flicker for Intro & Horror UI */
+@keyframes fluorescent-flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.25; }
+  22% { opacity: 0.65; }
+}
+
+.animate-flicker {
+  animation: fluorescent-flicker 3.6s infinite;
+}
+
+@keyframes slow-zoom {
+  0% { transform: scale(0.95); }
+  100% { transform: scale(1.06); }
+}
+
+.animate-slow-zoom {
+  animation: slow-zoom 6.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes rotate-phone-hint {
+  0%, 20% { transform: rotate(0deg); }
+  50%, 80% { transform: rotate(-90deg); }
+  100% { transform: rotate(-90deg); }
+}
+
+.animate-rotate-phone {
+  animation: rotate-phone-hint 2.2s ease-in-out infinite;
+}
+
+@keyframes brain-twitch {
+  0%, 90%, 100% { transform: translate(0, 0) rotate(0deg); }
+  92% { transform: translate(-2px, 1px) rotate(-1deg); }
+  94% { transform: translate(2px, -1px) rotate(1deg); }
+  96% { transform: translate(-1px, -1px) rotate(-0.5deg); }
+}
+
+.animate-brain-twitch {
+  animation: brain-twitch 1.6s infinite;
+}
